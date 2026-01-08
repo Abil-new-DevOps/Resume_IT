@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Почему Абиль? — Мои преимущества</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .dark { background-color: #0f172a; color: #f8fafc; }
+        .light { background-color: #f8fafc; color: #1e293b; }
+        .card-dark { background-color: #1e293b; border: 1px solid #334155; }
+        .card-light { background-color: #ffffff; border: 1px solid #e2e8f0; }
+        .feature-icon { transition: transform 0.3s ease; }
+        .feature-card:hover .feature-icon { transform: scale(1.2) rotate(5deg); }
+    </style>
+</head>
+<body class="light transition-colors duration-500">
+
+    <div class="fixed top-5 right-5 z-50 flex gap-2">
+        <a href="index.html" class="p-3 rounded-full bg-gray-500 text-white shadow-lg hover:bg-gray-600 transition-all">
+            <i data-lucide="arrow-left"></i>
+        </a>
+        <button onclick="toggleTheme()" class="p-3 rounded-full shadow-lg bg-blue-500 text-white hover:scale-110 active:scale-95 transition-all">
+            <i data-lucide="sun" id="sun-icon"></i>
+            <i data-lucide="moon" id="moon-icon" class="hidden"></i>
+        </button>
+    </div>
+
+    <div class="max-w-4xl mx-auto px-6 py-16">
+        <header class="text-center mb-16">
+            <h1 class="text-4xl font-black mb-4 uppercase tracking-wider">Почему я нужен вашей компании?</h1>
+            <p class="text-lg opacity-70">Мои ключевые преимущества как системного администратора</p>
+        </header>
+
+        <div class="grid md:grid-cols-2 gap-6">
+            <div class="feature-card p-8 rounded-3xl transition-all hover:shadow-xl" data-theme-card>
+                <div class="feature-icon mb-4 text-blue-500">
+                    <i data-lucide="shield-alert" class="w-10 h-10"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Безопасность прежде всего</h3>
+                <p class="text-sm leading-relaxed opacity-80">
+                    Я не просто настраиваю технику, а внедряю строгие политики безопасности и процедуры реагирования на инциденты[cite: 15, 53]. Ваша корпоративная информация будет под защитой благодаря грамотному резервному копированию[cite: 20, 21].
+                </p>
+            </div>
+
+            <div class="feature-card p-8 rounded-3xl transition-all hover:shadow-xl" data-theme-card>
+                <div class="feature-icon mb-4 text-green-500">
+                    <i data-lucide="zap" class="w-10 h-10"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Оптимизация и эффективность</h3>
+                <p class="text-sm leading-relaxed opacity-80">
+                    Мой приоритет — чтобы IT-инфраструктура помогала сотрудникам работать быстрее, а не мешала им. Я нахожу и устраняю "узкие места" в процессах обслуживания.
+                </p>
+            </div>
+
+            <div class="feature-card p-8 rounded-3xl transition-all hover:shadow-xl" data-theme-card>
+                <div class="feature-icon mb-4 text-purple-500">
+                    <i data-lucide="monitor-check" class="w-10 h-10"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Проактивный мониторинг</h3>
+                <p class="text-sm leading-relaxed opacity-80">
+                    Я не жду, когда всё сломается. Постоянный мониторинг серверов и сетевого оборудования позволяет мне предотвращать сбои и простои еще до того, как их заметит пользователь.
+                </p>
+            </div>
+
+            <div class="feature-card p-8 rounded-3xl transition-all hover:shadow-xl" data-theme-card>
+                <div class="feature-icon mb-4 text-orange-500">
+                    <i data-lucide="users" class="w-10 h-10"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Интеграция с бизнесом</h3>
+                <p class="text-sm leading-relaxed opacity-80">
+                    В отличие от классических сисадминов, у меня есть опыт работы с CRM-системами[cite: 59]. Я умею автоматизировать задачи и настраивать рабочие процессы для улучшения взаимодействия с клиентами[cite: 61].
+                </p>
+            </div>
+        </div>
+
+        <div class="mt-16 p-8 rounded-3xl bg-blue-600 text-white text-center shadow-2xl">
+            <h2 class="text-2xl font-bold mb-4">Готов усилить вашу IT-команду</h2>
+            <p class="mb-6 opacity-90">С моим опытом в настройке удаленного доступа и обучении сотрудников IT-безопасности, ваша команда станет мобильнее и защищеннее[cite: 16, 26].</p>
+            <a href="mailto:nurlanovabil2@gmail.com" class="inline-block bg-white text-blue-600 px-8 py-3 rounded-full font-bold hover:bg-gray-100 transition-colors">Обсудить сотрудничество</a>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        function toggleTheme() {
+            const body = document.body;
+            const sun = document.getElementById('sun-icon');
+            const moon = document.getElementById('moon-icon');
+            const cards = document.querySelectorAll('[data-theme-card]');
+
+            if (body.classList.contains('light')) {
+                body.classList.replace('light', 'dark');
+                sun.classList.add('hidden');
+                moon.classList.remove('hidden');
+                cards.forEach(c => { c.classList.remove('card-light'); c.classList.add('card-dark'); });
+            } else {
+                body.classList.replace('dark', 'light');
+                sun.classList.remove('hidden');
+                moon.classList.add('hidden');
+                cards.forEach(c => { c.classList.remove('card-dark'); c.classList.add('card-light'); });
+            }
+        }
+        document.querySelectorAll('[data-theme-card]').forEach(c => c.classList.add('card-light'));
+    </script>
+</body>
+</html>

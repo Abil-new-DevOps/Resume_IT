@@ -6,18 +6,18 @@
     <title>Абиль Нурланов — Системный администратор</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
-    <script src="https://unpkg.com/framer-motion@10.16.4/dist/framer-motion.js"></script>
     <style>
         .dark { background-color: #0f172a; color: #f8fafc; }
         .light { background-color: #f8fafc; color: #1e293b; }
         .card-dark { background-color: #1e293b; border: 1px solid #334155; }
         .card-light { background-color: #ffffff; border: 1px solid #e2e8f0; }
+        .nav-link:hover { color: #3b82f6; }
         transition: all 0.3s ease;
     </style>
 </head>
 <body class="light transition-colors duration-500">
 
-    <div class="fixed top-5 right-5 z-50">
+    <div class="fixed top-5 right-5 z-50 flex gap-3">
         <button onclick="toggleTheme()" class="p-3 rounded-full shadow-lg transition-transform hover:scale-110 active:scale-95 bg-blue-500 text-white">
             <i data-lucide="sun" id="sun-icon"></i>
             <i data-lucide="moon" id="moon-icon" class="hidden"></i>
@@ -25,29 +25,49 @@
     </div>
 
     <div class="max-w-4xl mx-auto px-6 py-12">
-        <header class="text-center mb-16 opacity-0 translate-y-10" id="header">
+        <header class="text-center mb-16 opacity-0 translate-y-10" id="header" style="transition: all 1s ease-out; opacity: 1; transform: translateY(0);">
             <h1 class="text-5xl font-extrabold mb-4 tracking-tight">Абиль Нурланов</h1>
             <p class="text-xl text-blue-500 font-medium mb-6">Системный администратор / IT-специалист</p>
-            <div class="flex flex-wrap justify-center gap-4 text-sm">
+            
+            <nav class="flex justify-center gap-6 mb-8 font-semibold text-sm uppercase tracking-widest">
+                <a href="#experience" class="nav-link">Опыт</a>
+                <a href="#skills" class="nav-link">Навыки</a>
+                <a href="about.html" class="text-blue-500 hover:text-blue-600 flex items-center gap-1">
+                    Почему я? <i data-lucide="external-link" class="w-4 h-4"></i>
+                </a>
+            </nav>
+
+            <div class="flex flex-wrap justify-center gap-4 text-sm opacity-80">
                 <a href="mailto:nurlanovabil2@gmail.com" class="flex items-center gap-2 hover:underline">
                     <i data-lucide="mail" class="w-4 h-4"></i> nurlanovabil2@gmail.com
                 </a>
                 <a href="tel:+77089813599" class="flex items-center gap-2 hover:underline">
                     <i data-lucide="phone" class="w-4 h-4"></i> +7 708 981 35 99
                 </a>
-                <span class="flex items-center gap-2">
-                    <i data-lucide="map-pin" class="w-4 h-4"></i> Актобе / Астана
-                </span>
             </div>
         </header>
 
-        <section class="mb-16">
+        <section class="mb-20">
+            <div class="p-8 rounded-3xl bg-gradient-to-br from-blue-500 to-blue-700 text-white shadow-xl relative overflow-hidden">
+                <div class="relative z-10">
+                    <h2 class="text-3xl font-bold mb-4">Почему я — тот, кто вам нужен?</h2>
+                    <p class="mb-6 opacity-90 max-w-2xl text-lg">
+                        Я объединяю классическое системное администрирование с современным подходом к безопасности и автоматизации бизнес-процессов (CRM).
+                    </p>
+                    <a href="about.html" class="inline-flex items-center gap-2 bg-white text-blue-600 px-6 py-3 rounded-xl font-bold hover:bg-blue-50 transition-all">
+                        Подробнее о моих преимуществах <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </a>
+                </div>
+                <i data-lucide="shield-check" class="absolute -right-10 -bottom-10 w-64 h-64 opacity-10 rotate-12"></i>
+            </div>
+        </section>
+
+        <section id="experience" class="mb-16">
             <h2 class="text-2xl font-bold mb-8 flex items-center gap-3">
                 <i data-lucide="briefcase" class="text-blue-500"></i> Опыт работы
             </h2>
-            
             <div class="space-y-8">
-                <div class="experience-card p-6 rounded-2xl shadow-sm transition-all hover:shadow-md" data-theme-card>
+                <div class="p-6 rounded-2xl shadow-sm transition-all hover:shadow-md" data-theme-card>
                     <div class="flex justify-between items-start mb-4">
                         <div>
                             <h3 class="text-xl font-bold">Системный администратор</h3>
@@ -56,90 +76,42 @@
                         <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-bold">Окт. 2025 — Сейчас</span>
                     </div>
                     <ul class="list-disc list-inside space-y-2 opacity-80 text-sm">
-                        <li>Оптимизация IT-инфраструктуры для повышения эффективности сотрудников.</li>
-                        <li>Мониторинг серверов и сетевого оборудования (предотвращение простоев).</li>
-                        <li>Уверенная работа с CRM-системами: настройка, поддержка, ведение базы.</li>
+                        <li>Оптимизация IT-инфраструктуры и мониторинг серверов.</li>
+                        <li>Настройка и поддержка CRM-систем для автоматизации бизнеса. [cite: 59, 61]</li>
                     </ul>
                 </div>
-
-                <div class="experience-card p-6 rounded-2xl shadow-sm transition-all hover:shadow-md" data-theme-card>
+                <div class="p-6 rounded-2xl shadow-sm transition-all hover:shadow-md" data-theme-card>
                     <div class="flex justify-between items-start mb-4">
                         <div>
                             <h3 class="text-xl font-bold">Системный администратор</h3>
-                            <p class="text-blue-500 text-sm">ГКП "Областная станция скорой медицинской помощи", Актобе</p>
+                            <p class="text-blue-500 text-sm">ГКП "Областная станция скорой помощи", Актобе</p>
                         </div>
                         <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">Июнь 2025 — Окт. 2025</span>
                     </div>
-                    <ul class="list-disc list-inside space-y-2 opacity-80 text-sm">
-                        <li>Планирование проектов по модернизации инфраструктуры.</li>
-                        <li>Настройка политик доступа и обеспечение бесперебойной работы СХД.</li>
-                        <li>Разработка процедур реагирования на инциденты ИБ.</li>
-                    </ul>
+                    <p class="text-sm opacity-80">Реализация IT-проектов по модернизации и внедрение процедур ИБ. [cite: 48, 53]</p>
                 </div>
             </div>
         </section>
 
-        <section class="mb-16">
+        <section id="skills" class="mb-16">
             <h2 class="text-2xl font-bold mb-8 flex items-center gap-3">
-                <i data-lucide="cpu" class="text-blue-500"></i> Ключевые навыки
+                <i data-lucide="cpu" class="text-blue-500"></i> Навыки
             </h2>
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-                <div class="p-4 rounded-xl text-center border transition-transform hover:-translate-y-2" data-theme-card>
-                    <i data-lucide="server" class="mx-auto mb-2 text-blue-500"></i>
-                    <p class="text-xs font-semibold">Администрирование серверов</p>
-                </div>
-                <div class="p-4 rounded-xl text-center border transition-transform hover:-translate-y-2" data-theme-card>
-                    <i data-lucide="shield-check" class="mx-auto mb-2 text-blue-500"></i>
-                    <p class="text-xs font-semibold">Безопасность и Бэкап</p>
-                </div>
-                <div class="p-4 rounded-xl text-center border transition-transform hover:-translate-y-2" data-theme-card>
-                    <i data-lucide="network" class="mx-auto mb-2 text-blue-500"></i>
-                    <p class="text-xs font-semibold">Управление сетями</p>
-                </div>
-                <div class="p-4 rounded-xl text-center border transition-transform hover:-translate-y-2" data-theme-card>
-                    <i data-lucide="database" class="mx-auto mb-2 text-blue-500"></i>
-                    <p class="text-xs font-semibold">CRM (Bitrix24/Amo)</p>
-                </div>
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                <div class="p-4 rounded-xl border text-sm font-medium text-center" data-theme-card>Администрирование серверов</div>
+                <div class="p-4 rounded-xl border text-sm font-medium text-center" data-theme-card>Информационная безопасность</div>
+                <div class="p-4 rounded-xl border text-sm font-medium text-center" data-theme-card>Настройка сетей и VPN</div>
             </div>
         </section>
-
-        <div class="grid md:grid-cols-2 gap-8">
-            <section>
-                <h2 class="text-2xl font-bold mb-6 flex items-center gap-3">
-                    <i data-lucide="graduation-cap" class="text-blue-500"></i> Образование
-                </h2>
-                <div class="p-6 rounded-2xl border" data-theme-card>
-                    <p class="font-bold">Средне-специальное</p>
-                    <p class="text-sm opacity-80 italic">АТТК, Актобе (2021 — 2024)</p>
-                    <p class="mt-2 text-sm">Водительское удостоверение: Категория В</p>
-                </div>
-            </section>
-            
-            <section>
-                <h2 class="text-2xl font-bold mb-6 flex items-center gap-3">
-                    <i data-lucide="languages" class="text-blue-500"></i> Языки
-                </h2>
-                <div class="flex flex-wrap gap-3">
-                    <span class="px-4 py-2 rounded-full border text-sm font-medium" data-theme-card>Русский</span>
-                    <span class="px-4 py-2 rounded-full border text-sm font-medium" data-theme-card>Казахский</span>
-                    <span class="px-4 py-2 rounded-full border text-sm font-medium" data-theme-card>Английский</span>
-                    <span class="px-4 py-2 rounded-full border text-sm font-medium" data-theme-card>Арабский</span>
-                </div>
-            </section>
-        </div>
     </div>
 
     <script>
-        // Инициализация иконок
         lucide.createIcons();
-
-        // Логика переключения темы
         function toggleTheme() {
             const body = document.body;
             const sun = document.getElementById('sun-icon');
             const moon = document.getElementById('moon-icon');
             const cards = document.querySelectorAll('[data-theme-card]');
-
             if (body.classList.contains('light')) {
                 body.classList.replace('light', 'dark');
                 sun.classList.add('hidden');
@@ -152,17 +124,7 @@
                 cards.forEach(c => { c.classList.remove('card-dark'); c.classList.add('card-light'); });
             }
         }
-
-        // Первичная настройка карточек
         document.querySelectorAll('[data-theme-card]').forEach(c => c.classList.add('card-light'));
-
-        // Простая анимация появления
-        window.onload = () => {
-            const header = document.getElementById('header');
-            header.style.transition = 'all 1s ease-out';
-            header.style.opacity = '1';
-            header.style.transform = 'translateY(0)';
-        };
     </script>
 </body>
 </html>
